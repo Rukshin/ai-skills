@@ -2,51 +2,14 @@
 
 Personal AI skills for daily work and personal projects. Structured as a [Claude Code](https://claude.ai/code) plugin, with plain SKILL.md files that are tool-agnostic.
 
-## Install
+## Status
 
-```bash
-claude plugin marketplace add github:Rukshin/ai-skills
-claude plugin install ai-skills-personal@ai-skills
-```
+Archived. No skills are published from this repo anymore:
 
-## Plugins
+- `wiki-ingest`, `wiki-query`, `wiki-lint`, `wiki-save` moved to [llm-wiki](https://github.com/Rukshin/llm-wiki) (ADR 0001, tracking llm-wiki#10); install with `llm-wiki skills install`.
+- `wiki-ingest-book` moved to the pkm vault (`.claude/skills/wiki-ingest-book`).
 
-The marketplace ships one plugin:
-
-| Plugin | Source | Contents |
-|--------|--------|----------|
-| `ai-skills-personal` | `personal/` | Owner-only skills for the personal pkm vault (`wiki-ingest-book`); it refuses to run in a vault without a `Fiction` area |
-
-```bash
-claude plugin install ai-skills-personal@ai-skills
-```
-
-## Skills
-
-| Skill | Description |
-|-------|-------------|
-| `wiki-ingest-book` | (personal plugin) Ingests a ChatGPT Exporter JSON book conversation into the personal PKM vault |
-
-## Structure
-
-```
-ai-skills/
-├── .claude-plugin/
-│   └── marketplace.json
-├── tests/                ← node:test suite and fixtures
-├── personal/             ← second plugin (owner-only): .claude-plugin/plugin.json, skills/wiki-ingest-book/
-└── plugin/
-    ├── .claude-plugin/
-    │   └── plugin.json
-    ├── lib/                  ← config resolver, manifest helpers, markdown parsers, lint
-    ├── scripts/              ← wiki-config.ts, wiki-hash.ts, wiki-lint.ts
-    ├── templates/wiki.json
-    ├── _shared/
-    │   └── cli-commands.md   ← shared Obsidian CLI reference for wiki skills
-    └── skills/
-        └── <skill-name>/
-            └── SKILL.md      ← plus generated scripts/, lib/, references/cli-commands.md (see below)
-```
+`plugin/scripts`, `plugin/lib` and `plugin/templates` remain only as a parity reference for llm-wiki.
 
 ## Vault config (`.wiki.json`)
 
