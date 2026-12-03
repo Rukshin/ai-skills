@@ -6,20 +6,18 @@ Personal AI skills for daily work and personal projects. Structured as a [Claude
 
 ```bash
 claude plugin marketplace add github:Rukshin/ai-skills
-claude plugin install ai-skills@ai-skills
+claude plugin install ai-skills-personal@ai-skills
 ```
 
 ## Plugins
 
-The marketplace ships two plugins:
+The marketplace ships one plugin:
 
 | Plugin | Source | Contents |
 |--------|--------|----------|
-| `ai-skills` | `plugin/` | Portable wiki skills (`wiki-ingest`, `wiki-query`, `wiki-lint`, ...) for any vault with a `.wiki.json` |
 | `ai-skills-personal` | `personal/` | Owner-only skills for the personal pkm vault (`wiki-ingest-book`); it refuses to run in a vault without a `Fiction` area |
 
 ```bash
-claude plugin install ai-skills@ai-skills
 claude plugin install ai-skills-personal@ai-skills
 ```
 
@@ -27,9 +25,6 @@ claude plugin install ai-skills-personal@ai-skills
 
 | Skill | Description |
 |-------|-------------|
-| `wiki-ingest` | Compiles a raw source (file or URL) into the LLM Wiki at `Atlas/Wiki/` |
-| `wiki-query` | Answers questions from compiled LLM Wiki pages with citations |
-| `wiki-lint` | Health-checks the LLM Wiki — finds orphans, dead links, contradictions, and drift |
 | `wiki-ingest-book` | (personal plugin) Ingests a ChatGPT Exporter JSON book conversation into the personal PKM vault |
 
 ## Structure
@@ -52,10 +47,6 @@ ai-skills/
         └── <skill-name>/
             └── SKILL.md      ← plus generated scripts/, lib/, references/cli-commands.md (see below)
 ```
-
-### Self-contained skills (installers)
-
-Installers such as `npx skills add` copy only the skill folder, so each skill carries its own copy of the scripts, libs and CLI reference it needs. `plugin/scripts`, `plugin/lib` and `plugin/_shared` stay the source of truth; after editing them run `node tools/vendor.mjs` (CI/`npm test` fails on drift, `node tools/vendor.mjs --check`). Skills call `node <skill-dir>/scripts/<name>.ts`. The personal skill is marked `metadata.internal: true` so installers hide it unless `INSTALL_INTERNAL_SKILLS=1`.
 
 ## Vault config (`.wiki.json`)
 

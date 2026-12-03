@@ -32,7 +32,7 @@ function rules(path: string, content?: string): string[] {
 const real = [...findSkills(join(root, "plugin")), ...findSkills(join(root, "personal"))];
 
 test("discovers the plugin and personal skills", () => {
-  assert.ok(real.length >= 5, `found ${real.length} skills`);
+  assert.ok(real.length >= 1, `found ${real.length} skills`);
   assert.ok(real.some((p) => p.includes("/personal/")));
 });
 
